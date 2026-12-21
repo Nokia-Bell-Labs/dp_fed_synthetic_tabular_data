@@ -1,0 +1,102 @@
+{
+  "config_version": 2,
+  "experiment_name": "california-federated-non-dp",
+  "method": "federated_non_dp",
+  "input": {
+        "data_dir": "../../../data/California-Federated/K=5",
+    "schema": "schema.json",
+    "clients": "clients.json",
+    "public_benchmark": true
+  },
+  "output": {
+    "directory": "../output/California/Run-5/K=5/epsilon_-1_delta_1e-7/federated",
+    "overwrite": true
+  },
+  "privacy": {
+    "epsilon_target": null,
+    "delta_target": null,
+    "transport": "visible_exact_non_dp",
+    "family_budget_weights": {
+      "group_size": 0.10,
+      "dependency": 0.25,
+      "initial_full": 0.55,
+      "model_screen": 0.05,
+      "refinement_full": 0.05
+    }
+  },
+  "mechanism": {
+    "max_group_size": 8,
+    "group_bins": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6,
+        7,
+        8
+      ]
+    ],
+    "permutation_order": 3,
+    "factorization_threshold": 20,
+    "factor_size": 10,
+    "hard_domain_support": false
+  },
+  "selection": {
+    "max_marginal_attributes": 5,
+    "max_candidate_domain_cells": 10000,
+    "structure_learning_iterations": 5,
+    "marginal_queries_per_iteration": 2,
+    "screening_candidates_per_iteration": 100,
+    "existing_structure_learning_iterations": 4,
+    "existing_marginal_queries_per_iteration": 4,
+    "clique_attribute_count": 8,
+    "single_clique": false,
+    "lambda_usefulness": 6.0,
+    "noisy_count_stability_minimum": 1.0
+  },
+  "projection": {
+    "r_component_dimension": 4,
+    "h_dimension": 16,
+    "public_seed": 314159
+  },
+  "mrf": {
+    "max_iterations": 1000,
+    "intermediate_max_iterations": 100,
+    "tolerance": 1e-08,
+    "max_factor_cells": 3000000,
+    "max_total_clique_cells": 30000000
+  },
+  "execution": {
+    "device": "cuda",
+    "client_processes": 5,
+    "mrf_processes": 2,
+    "gpu_ids": [
+      0
+    ],
+    "cpu_threads_per_process": 1,
+    "npm_chunk_tuples": 262144
+  },
+  "resources": {
+    "max_host_bytes": 34359738368,
+    "max_server_measurement_bytes": 17179869184,
+    "max_bytes_per_gpu": 17179869184
+  },
+  "randomness": {
+    "experiment_seed": 16807
+  }
+}

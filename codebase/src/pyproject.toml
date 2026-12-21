@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fedprivpetal-study"
+version = "0.1.0"
+description = "One-foreign-key Federated PrivPetal feasibility study"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.11", "networkx>=3.2", "threadpoolctl>=3.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+notebook = ["jupyterlab>=4", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+include = ["main*"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["."]
+addopts = "-q"
