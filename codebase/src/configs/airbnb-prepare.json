@@ -1,0 +1,10 @@
+{
+  "public_benchmark": true,
+  "input_directory": "../../../data/AirBnB-C",
+  "output_directory": "../../../data/AirBnB-C-Federated/K=3",
+  "source_schema": "schema.json",
+  "parent_rows": null,
+  "clients": 3,
+  "seed": 20260819,
+  "child_chunk_rows": 262144
+}
