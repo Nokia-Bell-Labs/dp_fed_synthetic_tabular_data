@@ -1,0 +1,12 @@
+{
+  "public_benchmark": true,
+  "input_directory": "../../../data/instacart-one-fk-source",
+  "output_directory": "../../../data/Instacart-1FK/K=5",
+  "source_schema": "schema.json",
+  "parent_rows": 312500,
+  "clients": 5,
+  "holdout_fraction": 0.2,
+  "client_percentages": [20,20,20,20,20],
+  "seed": 20260819,
+  "child_chunk_rows": 262144
+}
